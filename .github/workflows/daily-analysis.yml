@@ -16,6 +16,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check whether today's report already exists
+        id: report_guard
+        shell: bash
+        run: |
+          report_date="$(TZ=Europe/Moscow date +%F)"
+          report_file="daily_football_report_${report_date}.md"
+          if [[ -f "$report_file" ]]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Отчёт за ${report_date} уже существует: ${report_file}"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Отчёт за ${report_date} не найден; резервная генерация разрешена."
+          fi
+
       - name: Settle finished predictions
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
@@ -24,6 +38,7 @@ jobs:
 
       - name: Generate report
         id: generate_report
+        if: steps.report_guard.outputs.exists != 'true'
         # Continue so settled rows can still be synced and committed if odds
         # credentials are missing or the free odds quota is exhausted.
         continue-on-error: true

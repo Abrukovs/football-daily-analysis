@@ -1,2 +1,3 @@
 prediction_id,report_date,match_date,fixture_id,home,away,market,selection,odds,checked_at_utc,status,home_goals,away_goals,profit_units,source
 95ee9ad36f9944a7,2026-12-05,2026-12-05,4557373,Brentford,Manchester City,"ТБ 2,5","ТБ 2,5",1.5000,2026-12-05T02:10:00+00:00,PENDING,,,,The Guardian / SportsGambler
+cae3092f16d86a27,2026-12-06,2026-12-06,5157644,Atlético Madrid,Real Betis,ML,Atlético Madrid,1.7050,2026-12-06T02:02:00+00:00,PENDING,,,,The Guardian / OddsMath / SportsGambler
